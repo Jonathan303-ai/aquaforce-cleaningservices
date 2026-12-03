@@ -4,11 +4,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  canonicalUrl?: string;
 }
 
 const {
   title = 'Aquaforce Cleaning Services | Professionele Schoonmaak',
   description = 'Aquaforce levert premium schoonmaakoplossingen voor kantoren, woningen en industriële sites. Betrouwbaar, grondig en milieubewust.',
+  canonicalUrl,
 } = Astro.props;
 ---
 
@@ -23,6 +25,11 @@ const {
     <link rel="apple-touch-icon" href="/logo-aquaforce-clean-transparant.png" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta name="theme-color" content="#05070B" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

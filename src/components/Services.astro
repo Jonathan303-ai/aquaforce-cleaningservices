@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import imgKantoor from '../assets/images/kantoor-hero.webp';
 import imgRamen from '../assets/images/ramenwasser-limburg-hero.webp';
 import imgGevel from '../assets/images/gevelreiniging-hero.webp';
+import imgBus from '../assets/images/bus-detailing-card.webp';
 import type { ImageMetadata } from 'astro';
 
 interface Service {
@@ -39,6 +40,14 @@ const services: Service[] = [
     title: 'Oprit & gevelreiniging',
     description: 'Reinigen van opritten, gevels, terrassen en verhardingen. Aanpak van mos, algen en aanslag met aangepaste drukreiniging.',
   },
+  {
+    href: '/busreiniging-limburg',
+    image: imgBus,
+    imageAlt: 'Aquaforce-detailer reinigt een touringcarstoel, met de werkbus op de achtergrond',
+    icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16V6a2 2 0 012-2h12a2 2 0 012 2v10M4 16h16M4 16l-1 3h18l-1-3M7 8h10M7 11h10M7 14h2m6 0h2"/></svg>`,
+    title: 'Bus- & touringcarreiniging',
+    description: 'Interieurreiniging en detailing van touringcars en bussen voor vervoersbedrijven in Limburg.',
+  },
 ];
 ---
 
@@ -52,11 +61,11 @@ const services: Service[] = [
         Onze diensten
       </h2>
       <p class="text-white text-lg max-w-lg mx-auto">
-        Drie kernactiviteiten, uitgevoerd met professioneel materiaal en aandacht voor kwaliteit.
+        Vier diensten, uitgevoerd met professioneel materiaal en aandacht voor kwaliteit.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
       {services.map((service) => (
         <a
           href={service.href}
@@ -68,7 +77,7 @@ const services: Service[] = [
               src={service.image}
               alt={service.imageAlt}
               widths={[400, 800]}
-              sizes="(max-width: 768px) 100vw, 33vw"
+              sizes="(max-width: 768px) 100vw, (max-width: 1279px) 50vw, 25vw"
               loading="lazy"
               class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
             />

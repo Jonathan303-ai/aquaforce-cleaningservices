@@ -1,6 +1,14 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import heroImage from '../assets/images/shcoonmaakbedrijf-limburt-aquaforce-hero.png';
+import mobileHeroImage from '../assets/images/home-hero-mobile.png';
+
+const mobileHero = await getImage({
+  src: mobileHeroImage,
+  format: 'webp',
+  width: 600,
+  quality: 88,
+});
 ---
 
 <!--
@@ -14,17 +22,20 @@ import heroImage from '../assets/images/shcoonmaakbedrijf-limburt-aquaforce-hero
 >
 
   <!-- Background image -->
-  <Image
-    src={heroImage}
-    alt="Aquaforce schoonmaakbedrijf Bree — camionette en medewerkers"
-    widths={[768, 1280, 1920, 2061]}
-    sizes="100vw"
-    quality={92}
-    loading="eager"
-    fetchpriority="high"
-    class="hero-bg-img absolute left-0 right-0 bottom-0 w-full select-none pointer-events-none"
-    style="object-fit: cover; object-position: center top; image-rendering: high-quality;"
-  />
+  <picture class="hero-picture hero-bg-img absolute left-0 right-0 bottom-0" style="height: auto;">
+    <source srcset={mobileHero.src} media="(max-width: 767px)" type="image/webp" />
+    <Image
+      src={heroImage}
+      alt="Aquaforce schoonmaakbedrijf Bree — camionette en medewerkers"
+      widths={[768, 1280, 1920, 2061]}
+      sizes="100vw"
+      quality={92}
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 w-full select-none pointer-events-none"
+      style="height: 100%; object-fit: cover; object-position: center top; image-rendering: high-quality;"
+    />
+  </picture>
 
   <!-- Cinematic overlays — links donker voor tekst, rechts/boven beeld zichtbaar -->
   <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-navy-950/72 via-navy-950/38 to-transparent"></div>
@@ -85,15 +96,16 @@ import heroImage from '../assets/images/shcoonmaakbedrijf-limburt-aquaforce-hero
 </section>
 
 <style>
-  .hero-bg-img {
+  .hero-picture {
     top: 64px;
-    height: calc(100% - 64px);
   }
   @media (min-width: 1024px) {
-    .hero-bg-img {
+    .hero-picture {
       top: 80px;
-      height: calc(100% - 80px);
     }
+  }
+  .hero-bg-img {
+    height: 100%;
   }
 
   /* Goud/brons CTA-knop — zelfde kleur als infobalk-iconen (#C9A84C) */

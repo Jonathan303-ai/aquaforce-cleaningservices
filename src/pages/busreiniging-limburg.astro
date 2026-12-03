@@ -1,0 +1,402 @@
+---
+import { Image } from 'astro:assets';
+import PageLayout from '../layouts/PageLayout.astro';
+import BusMediaCarousel from '../components/BusMediaCarousel.astro';
+import cardImage from '../assets/images/bus-detailing-card.webp';
+import photo204 from '../assets/images/bus-gallery/bus-204.webp';
+import photo214 from '../assets/images/bus-gallery/bus-214.webp';
+import photo215 from '../assets/images/bus-gallery/bus-215.webp';
+import photo217 from '../assets/images/bus-gallery/bus-217.webp';
+import photo218 from '../assets/images/bus-gallery/bus-218.webp';
+import photo221 from '../assets/images/bus-gallery/bus-221.webp';
+import photo230 from '../assets/images/bus-gallery/bus-230.webp';
+import photo236 from '../assets/images/bus-gallery/bus-236.webp';
+import photo246 from '../assets/images/bus-gallery/bus-246.webp';
+import photo246After from '../assets/images/bus-gallery/bus-246-clean-example.webp';
+import photo248 from '../assets/images/bus-gallery/bus-248.webp';
+import photo249 from '../assets/images/bus-gallery/bus-249.webp';
+import photo250 from '../assets/images/bus-gallery/bus-250.webp';
+import photo252 from '../assets/images/bus-gallery/bus-252.webp';
+
+const canonicalUrl = 'https://aquaforce-cleaningservices.vercel.app/busreiniging-limburg';
+const photos = [
+  { kind: 'photo' as const, image: photo204, alt: 'Sanitaire ruimte in een touringcar', caption: 'Sanitaire ruimte aan boord' },
+  { kind: 'photo' as const, image: photo214, alt: 'Reiniging van het glas aan de voorzijde van een voertuig', caption: 'Aandacht voor glas en zichtlijnen' },
+  { kind: 'photo' as const, image: photo215, alt: 'Dashboard en bedieningselementen van een touringcar', caption: 'Dashboard en bedieningselementen' },
+  { kind: 'photo' as const, image: photo217, alt: 'Tafelblad en zitplaatsen in een autocar', caption: 'Tafelblad en zitplaatsen' },
+  { kind: 'photo' as const, image: photo218, alt: 'Detail van een gereinigd tafelblad in een touringcar', caption: 'Detail van een tafelblad' },
+  { kind: 'photo' as const, image: photo221, alt: 'Zitting van een touringcarstoel', caption: 'Bekleding en zitplaatsen' },
+  { kind: 'photo' as const, image: photo230, alt: 'Schuim op het deurpaneel van een touringcar tijdens de reiniging', caption: 'Reinigen van een deurpaneel', fit: 'cover' as const, objectPosition: 'center bottom' },
+  { kind: 'photo' as const, image: photo236, alt: 'Schuim op de constructie onder een touringcarstoel tijdens de reiniging', caption: 'Reiniging van de stoelconstructie' },
+  { kind: 'photo' as const, image: photo252, alt: 'Overzicht van het passagiersinterieur van een touringcar', caption: 'Overzicht van een touringcarinterieur' },
+];
+const videos = [
+  { kind: 'video' as const, src: '/videos/bus-detailing/bus-195.mp4', poster: '/videos/bus-detailing/bus-195-poster.jpg', caption: 'Korte video van werkzaamheden in een touringcar' },
+  { kind: 'video' as const, src: '/videos/bus-detailing/bus-196.mp4', poster: '/videos/bus-detailing/bus-196-poster.jpg', caption: 'Detailbeelden van businterieurreiniging' },
+  { kind: 'video' as const, src: '/videos/bus-detailing/bus-197.mp4', poster: '/videos/bus-detailing/bus-197-poster.jpg', caption: 'Werk aan het interieur van een autocar' },
+  { kind: 'video' as const, src: '/videos/bus-detailing/bus-198.mp4', poster: '/videos/bus-detailing/bus-198-poster.jpg', caption: 'Impressie van de reinigingswerkzaamheden' },
+  { kind: 'video' as const, src: '/videos/bus-detailing/bus-199.mp4', poster: '/videos/bus-detailing/bus-199-poster.jpg', caption: 'Een korte blik op het touringcarinterieur' },
+];
+
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Bus- en autocarinterieurs reinigen in Limburg',
+  serviceType: 'Interieurreiniging en detailing van bussen en autocars',
+  description: 'Interieurreiniging en detailing van touringcars en bussen voor vervoersbedrijven in Limburg.',
+  url: canonicalUrl,
+  areaServed: { '@type': 'AdministrativeArea', name: 'Limburg, België' },
+  provider: {
+    '@type': 'LocalBusiness',
+    name: 'Aquaforce Cleaning Services',
+    telephone: '+32 89 390 061',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Watertorenstraat 16/A',
+      postalCode: '3960',
+      addressLocality: 'Bree',
+      addressCountry: 'BE',
+    },
+  },
+};
+---
+
+<PageLayout
+  title="Bus reinigen in Limburg | Touringcar- en autocarinterieurs | Aquaforce"
+  description="Aquaforce reinigt en detailt bus- en touringcarinterieurs in Limburg. Bekijk foto's en video's van zitplaatsen, tafels en interieurdetails en vraag informatie aan."
+  canonicalUrl={canonicalUrl}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceJsonLd)} />
+
+  <section class="bus-hero relative overflow-hidden bg-navy-950 pt-28 md:pt-36 pb-16 md:pb-24">
+    <div class="absolute inset-0 pointer-events-none opacity-60" aria-hidden="true">
+      <div class="absolute -top-32 -right-36 w-[34rem] h-[34rem] rounded-full border border-water-400/10"></div>
+      <div class="absolute -top-16 -right-20 w-[25rem] h-[25rem] rounded-full border border-water-400/10"></div>
+      <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-water-400/30 to-transparent"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-[0.92fr_1.08fr] gap-12 lg:gap-16 items-center">
+      <div class="hero-copy relative z-10">
+        <p class="text-water-400 font-display font-semibold text-xs tracking-[0.22em] uppercase mb-5">Voor busbedrijven in Limburg</p>
+        <h1 class="font-display font-extrabold text-white text-4xl sm:text-5xl xl:text-[3.7rem] leading-[1.08] tracking-[-0.03em] mb-6">
+          Bus reinigen in Limburg, tot in het detail
+        </h1>
+        <p class="max-w-[38rem] text-white text-lg leading-relaxed mb-8">
+          Aquaforce verzorgt de interieurreiniging en detailing van touringcars en bussen. Van zitplaatsen en tafels tot zichtbare interieurdetails: we bespreken vooraf wat uw voertuigen nodig hebben.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="/contact" class="inline-flex items-center justify-center gap-2 rounded-lg bg-water-500 px-6 py-3.5 text-sm font-bold text-[#0B0F14] shadow-lg shadow-water-500/15 transition-colors hover:bg-water-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water-300">
+            Bespreek uw busreiniging
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.293 12.707a1 1 0 010-1.414L9.586 8 6.293 4.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+          </a>
+          <a href="tel:003289390061" class="inline-flex items-center justify-center rounded-lg border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-water-400/60 hover:text-water-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water-300">
+            Bel 0032 89 390 061
+          </a>
+        </div>
+        <p class="mt-5 text-sm text-white/65">Gevestigd in Bree · actief voor bedrijven in Limburg</p>
+      </div>
+      <figure class="hero-image-wrap relative min-w-0">
+        <div class="absolute -inset-3 rounded-[1.4rem] border border-water-400/15 rotate-[1.2deg]" aria-hidden="true"></div>
+        <div class="relative overflow-hidden rounded-xl border border-white/10 bg-navy-800 shadow-[0_28px_90px_rgba(0,0,0,0.42)]">
+          <Image
+            src={cardImage}
+            alt="Aquaforce-medewerker reinigt een touringcarstoel; de Aquaforce-werkbus staat buiten"
+            widths={[640, 960, 1440]}
+            sizes="(max-width: 1023px) 100vw, 56vw"
+            loading="eager"
+            fetchpriority="high"
+            class="hero-photo block w-full aspect-[4/3] object-cover object-center"
+          />
+        </div>
+        <figcaption class="mt-3 text-right text-xs tracking-wide text-white/60">Interieurreiniging van touringcars en bussen</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bg-navy-900 py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 md:mb-14">
+        <p class="text-water-400 font-display font-semibold text-xs tracking-[0.22em] uppercase mb-4">Werk in beeld</p>
+        <h2 class="font-display font-bold text-3xl md:text-4xl leading-tight text-white mb-4">Een frisse cabine begint bij de details</h2>
+        <p class="max-w-[42rem] text-white text-base md:text-lg leading-relaxed">Deze drie voor/tijdens/na-collages laten het werk aan een kastfront, tafelblad en stoelmechaniek zien. Klik op een beeld om de volledige foto op groot formaat te openen.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5 md:gap-6">
+        <figure class="result-panel">
+          <a href={photo248.src} data-result-lightbox-open data-image-alt="Voor, tijdens en na de reiniging van kastfronten in een touringcar" aria-label="Bekijk de voor-tijdens-na-foto van het touringcarkastfront vergroot" class="result-link">
+            <Image src={photo248} alt="Voor, tijdens en na de reiniging van kastfronten in een touringcar" widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 34vw" loading="lazy" class="result-image result-cabinet" />
+            <span class="result-open">Bekijk volledige foto <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M5 5h6v6" /></svg></span>
+          </a>
+          <figcaption class="result-caption"><strong>Kastfront</strong><span>Voor · tijdens · na</span></figcaption>
+        </figure>
+
+        <figure class="result-panel">
+          <a href={photo249.src} data-result-lightbox-open data-image-alt="Voor, tijdens en na de reiniging van een tafelblad in een autocar" aria-label="Bekijk de voor-tijdens-na-foto van het autocartafelblad vergroot" class="result-link">
+            <Image src={photo249} alt="Voor, tijdens en na de reiniging van een tafelblad in een autocar" widths={[480, 800, 1200]} sizes="(max-width: 767px) 100vw, 34vw" loading="lazy" class="result-image result-table" />
+            <span class="result-open">Bekijk volledige foto <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M5 5h6v6" /></svg></span>
+          </a>
+          <figcaption class="result-caption"><strong>Tafelblad</strong><span>Voor · tijdens · na</span></figcaption>
+        </figure>
+
+        <figure class="result-panel">
+          <a href={photo250.src} data-result-lightbox-open data-image-alt="Voor, tijdens en na de reiniging van een touringcarstoelmechaniek" aria-label="Bekijk de voor-tijdens-na-collage van het touringcarstoelmechaniek vergroot" class="result-link">
+            <div class="result-steps" aria-hidden="true">
+              <span class="result-step result-step-before" style={`background-image:url('${photo250.src}')`}></span>
+              <span class="result-step result-step-during" style={`background-image:url('${photo250.src}')`}></span>
+              <span class="result-step result-step-after" style={`background-image:url('${photo250.src}')`}></span>
+            </div>
+            <span class="result-open">Bekijk volledige foto <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M5 5h6v6" /></svg></span>
+          </a>
+          <figcaption class="result-caption"><strong>Stoelmechaniek</strong><span>Voor · tijdens · na</span></figcaption>
+        </figure>
+      </div>
+      <div class="comparison-block">
+        <div class="comparison-copy">
+          <h3 class="font-display font-bold text-2xl md:text-3xl text-white mb-3">Vergelijk de stoelconstructie</h3>
+          <p class="max-w-xl text-white leading-relaxed">Hier zie je een illustratie van hoe jouw stoelconstructie eruit zou kunnen zien na een grondige reiniging.</p>
+        </div>
+        <figure class="comparison-figure">
+          <div class="comparison-stage" data-before-after style="--comparison-position: 50%">
+            <Image
+              src={photo246After}
+              alt="Illustratie van een schone stoelconstructie in een autocar"
+              widths={[480, 800, 1200]}
+              sizes="(max-width: 1023px) 100vw, 56vw"
+              loading="lazy"
+              class="comparison-image comparison-after"
+            />
+            <div class="comparison-before">
+              <Image
+                src={photo246}
+                alt="Originele foto van de vuile stoelconstructie in een autocar"
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 1023px) 100vw, 56vw"
+                loading="lazy"
+                class="comparison-image"
+              />
+            </div>
+            <span class="comparison-label comparison-label-before">Voor</span>
+            <span class="comparison-label comparison-label-after">Na</span>
+            <input
+              class="comparison-range"
+              data-comparison-range
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Vergelijk de originele foto met een illustratie van een schone stoelconstructie"
+            />
+            <span class="comparison-divider" aria-hidden="true"></span>
+          </div>
+          <figcaption class="comparison-caption">Sleep de lijn of gebruik de pijltjestoetsen om beide beelden te vergelijken.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="result-lightbox" data-result-lightbox aria-labelledby="result-lightbox-title">
+    <div class="lightbox-header">
+      <h2 id="result-lightbox-title" class="sr-only" data-lightbox-title>Media op groot formaat</h2>
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Mediaweergave sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <div class="lightbox-content" data-lightbox-content></div>
+  </dialog>
+
+  <section class="bg-[#080c11] py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8">
+        <div>
+          <p class="text-water-400 font-display font-semibold text-xs tracking-[0.22em] uppercase mb-4">Foto's uit het werk</p>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-white">Businterieur reinigen</h2>
+        </div>
+        <p class="max-w-xl text-white leading-relaxed">Bekijk meer interieurbeelden van zitplaatsen, tafelbladen, cockpit en andere details. Schuif door de foto's of gebruik de pijlen.</p>
+      </div>
+      <BusMediaCarousel id="bus-photos" label="Foto's van bus- en autocarinterieurs" slides={photos} />
+    </div>
+  </section>
+
+  <section class="bg-navy-900 py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8">
+        <div>
+          <p class="text-water-400 font-display font-semibold text-xs tracking-[0.22em] uppercase mb-4">In beweging</p>
+          <h2 class="font-display font-bold text-3xl md:text-4xl text-white">Video's van het interieurwerk</h2>
+        </div>
+        <p class="max-w-xl text-white leading-relaxed">Korte beelden geven een extra indruk van het reinigen en detailen van touringcars. De video's starten pas wanneer u op afspelen drukt.</p>
+      </div>
+      <BusMediaCarousel id="bus-videos" label="Video's van bus- en autocarreiniging" slides={videos} />
+    </div>
+  </section>
+
+  <section class="bg-[#080c11] py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-[0.75fr_1.25fr] gap-12 lg:gap-20">
+      <div>
+        <p class="text-water-400 font-display font-semibold text-xs tracking-[0.22em] uppercase mb-4">Voor vervoersbedrijven</p>
+        <h2 class="font-display font-bold text-3xl md:text-4xl text-white leading-tight">Autocar reinigen, afgestemd op uw voertuigen</h2>
+      </div>
+      <div class="space-y-5 max-w-3xl text-white leading-relaxed">
+        <p>Een businterieur bestaat uit verschillende oppervlakken en gebruikszones. Aquaforce bespreekt met u welke onderdelen aandacht vragen en welke aanpak bij uw voertuig past.</p>
+        <p>De getoonde voorbeelden omvatten zitplaatsen, tafels, dashboarddetails en het passagiersgedeelte. Neem contact op met uw vraag, het type voertuig en de locatie in Limburg; dan bespreken we samen de mogelijkheden.</p>
+        <a href="/contact" class="inline-flex items-center gap-2 font-semibold text-water-300 underline decoration-water-400/40 underline-offset-4 hover:text-water-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-water-300">
+          Vraag informatie over busreiniging
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.293 12.707a1 1 0 010-1.414L9.586 8 6.293 4.707a1 1 0 011.414-1.414l4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy-900 py-20 md:py-28">
+    <div class="max-w-5xl mx-auto px-6 lg:px-8">
+      <h2 class="font-display font-bold text-3xl md:text-4xl text-white mb-10">Veelgestelde vragen over bus reinigen</h2>
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        <details class="group py-5" open>
+          <summary class="cursor-pointer list-none pr-8 font-display font-semibold text-lg text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-water-300">Reinigt Aquaforce businterieurs in heel Limburg?<span class="float-right text-water-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+          <p class="mt-3 max-w-3xl text-white leading-relaxed">Aquaforce is gevestigd in Bree en richt deze dienst op busbedrijven in Limburg. Neem contact op met de standplaats van uw voertuig, dan bespreken we of de opdracht past.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="cursor-pointer list-none pr-8 font-display font-semibold text-lg text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-water-300">Welke delen van een touringcar kunnen worden gereinigd?<span class="float-right text-water-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+          <p class="mt-3 max-w-3xl text-white leading-relaxed">De opdracht stemmen we af op uw voertuig en vraag. De voorbeelden op deze pagina tonen onder meer zitplaatsen, tafelbladen, dashboarddetails en het passagiersinterieur.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="cursor-pointer list-none pr-8 font-display font-semibold text-lg text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-water-300">Hoe vraag ik een offerte voor autocarreiniging aan?<span class="float-right text-water-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+          <p class="mt-3 max-w-3xl text-white leading-relaxed">Stuur via de contactpagina uw vraag, het aantal voertuigen, het type bus of autocar en de locatie. U kunt ook rechtstreeks bellen naar <a class="underline underline-offset-4 text-water-300" href="tel:003289390061">0032 89 390 061</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-[#10161d] py-16 md:py-20">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_50%,rgba(201,168,76,0.10),transparent_55%)]" aria-hidden="true"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-7">
+      <div>
+        <h2 class="font-display font-bold text-2xl md:text-3xl text-white mb-2">Een bus of touringcar laten reinigen?</h2>
+        <p class="text-white">Bespreek uw vraag rechtstreeks met Aquaforce in Bree.</p>
+      </div>
+      <a href="/contact" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-water-500 px-6 py-3.5 font-bold text-[#0B0F14] transition-colors hover:bg-water-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-water-300">Contacteer Aquaforce</a>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .hero-image-wrap { perspective: 1100px; }
+  .result-panel { min-width: 0; }
+  .result-link { display: block; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: .9rem; background: #070b10; }
+  .result-link:focus-visible { outline: 3px solid #e8cb6a; outline-offset: 4px; }
+  .result-image { display: block; width: 100%; object-fit: contain; }
+  .result-cabinet { height: 24rem; }
+  .result-table { aspect-ratio: 4 / 3; height: 24rem; }
+  .result-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; padding: .35rem; }
+  .result-step { display: block; aspect-ratio: .73; background-repeat: no-repeat; background-size: 100% 300%; border-radius: .45rem; }
+  .result-step-before { background-position: center top; }
+  .result-step-during { background-position: center center; }
+  .result-step-after { background-position: center bottom; }
+  .result-open { display: flex; justify-content: space-between; align-items: center; padding: .7rem .85rem; color: #f2d875; font-size: .8125rem; border-top: 1px solid rgba(255,255,255,.09); }
+  .result-open svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .result-link:hover .result-open { color: #fff1b8; }
+  .result-caption { display: flex; flex-direction: column; gap: .2rem; padding: .8rem .1rem 0; color: #f3f4f6; font-size: .9rem; }
+  .result-caption span { color: #cbd5e1; font-size: .8rem; }
+  .comparison-block { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 2rem; align-items: center; margin: 3.5rem auto 0; max-width: 64rem; }
+  .comparison-figure { min-width: 0; width: 100%; max-width: 34rem; margin-inline: auto; }
+  .comparison-stage { --comparison-position: 50%; position: relative; isolation: isolate; overflow: hidden; width: 100%; aspect-ratio: 3 / 4; border: 1px solid rgba(201,168,76,.45); border-radius: 1rem; background: #070b10; }
+  .comparison-image, .comparison-before { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .comparison-image { object-fit: contain; }
+  .comparison-before { clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0); }
+  .comparison-label { position: absolute; z-index: 2; top: .8rem; padding: .35rem .65rem; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(5,7,11,.84); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .04em; pointer-events: none; }
+  .comparison-label-before { left: .8rem; }
+  .comparison-label-after { right: .8rem; }
+  .comparison-range { position: absolute; z-index: 4; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .comparison-range::-webkit-slider-thumb { width: 2.75rem; height: 100%; appearance: none; }
+  .comparison-range::-moz-range-thumb { width: 2.75rem; height: 100%; border: 0; border-radius: 0; }
+  .comparison-divider { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--comparison-position); width: 2px; transform: translateX(-50%); background: #f3d982; box-shadow: 0 0 12px rgba(0,0,0,.7); pointer-events: none; }
+  .comparison-divider::after { content: ''; position: absolute; top: 50%; left: 50%; width: 2.75rem; height: 2.75rem; transform: translate(-50%,-50%); border: 2px solid #f3d982; border-radius: 50%; background: #10161d; box-shadow: 0 4px 16px rgba(0,0,0,.55); }
+  .comparison-divider::before { content: '↔'; position: absolute; z-index: 1; top: 50%; left: 50%; transform: translate(-50%,-50%); color: #f3d982; font-size: 1.35rem; pointer-events: none; }
+  .comparison-range:focus-visible + .comparison-divider::after { outline: 3px solid #fff; outline-offset: 3px; }
+  .comparison-caption { padding-top: .8rem; color: #cbd5e1; font-size: .875rem; line-height: 1.5; }
+  .result-lightbox { width: min(96vw, 78rem); max-width: none; max-height: 96dvh; padding: 0; border: 1px solid rgba(201,168,76,.45); border-radius: 1rem; background: #070b10; color: #fff; box-shadow: 0 28px 90px rgba(0,0,0,.7); }
+  .result-lightbox::backdrop { background: rgba(2,5,9,.88); backdrop-filter: blur(5px); }
+  .result-lightbox[open] { display: grid; grid-template-rows: auto minmax(0,1fr); }
+  .lightbox-header { display: flex; justify-content: flex-end; padding: .65rem .65rem 0; }
+  .lightbox-close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: #141b23; color: #fff; }
+  .lightbox-close:hover { background: #c9a84c; color: #080b10; }
+  .lightbox-close:focus-visible { outline: 2px solid #f3d982; outline-offset: 3px; }
+  .lightbox-close svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .lightbox-content { min-height: 0; overflow: auto; display: grid; place-items: center; padding: .5rem 1rem 1rem; }
+  .lightbox-content img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(96dvh - 4.5rem); object-fit: contain; }
+  .lightbox-content video { display: block; width: 100%; height: auto; max-width: 100%; max-height: calc(96dvh - 4.5rem); background: #05070b; }
+  @media (max-width: 640px) { .result-lightbox { width: 96vw; max-height: 92dvh; } .lightbox-content img, .lightbox-content video { max-height: calc(92dvh - 4.5rem); } }
+  @media (max-width: 767px) { .comparison-block { grid-template-columns: minmax(0,1fr); gap: 1.5rem; } }
+  .hero-photo { transform-origin: 50% 35%; animation: settle-in 900ms cubic-bezier(.16,1,.3,1) both; }
+  .hero-copy { animation: copy-in 680ms cubic-bezier(.16,1,.3,1) both; }
+  @keyframes settle-in { from { opacity: .7; transform: rotateY(-7deg) translateY(12px) scale(.98); clip-path: inset(7% 3% 7% 3% round 1rem); } to { opacity: 1; transform: rotateY(0) translateY(0) scale(1); clip-path: inset(0 round 0); } }
+  @keyframes copy-in { from { opacity: .5; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .hero-photo, .hero-copy { animation: none; } }
+  @media (max-width: 767px) { .result-cabinet { height: auto; max-height: 34rem; } .result-table { height: auto; max-height: 34rem; } }
+</style>
+
+<script>
+  const lightbox = document.querySelector<HTMLDialogElement>('[data-result-lightbox]');
+  const lightboxContent = lightbox?.querySelector<HTMLElement>('[data-lightbox-content]');
+  const lightboxTitle = lightbox?.querySelector<HTMLElement>('[data-lightbox-title]');
+  const closeButton = lightbox?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+  let opener: HTMLElement | null = null;
+
+  document.querySelectorAll<HTMLElement>('[data-before-after]').forEach((comparison) => {
+    const range = comparison.querySelector<HTMLInputElement>('[data-comparison-range]');
+    if (!range) return;
+    const updateComparison = () => comparison.style.setProperty('--comparison-position', `${range.value}%`);
+    range.addEventListener('input', updateComparison);
+    range.addEventListener('change', updateComparison);
+    updateComparison();
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-result-lightbox-open]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (!lightbox || !lightboxContent || typeof lightbox.showModal !== 'function') return;
+      event.preventDefault();
+      opener = link;
+      const image = new Image();
+      image.src = link.href;
+      image.alt = link.dataset.imageAlt ?? '';
+      lightboxContent.replaceChildren(image);
+      if (lightboxTitle) lightboxTitle.textContent = 'Resultaatfoto op groot formaat';
+      lightbox.showModal();
+      closeButton?.focus();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-video-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!lightbox || !lightboxContent || typeof lightbox.showModal !== 'function') return;
+      opener = button;
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.setAttribute('aria-label', button.dataset.videoTitle ?? 'Busreinigingsvideo');
+      video.src = button.dataset.videoSrc ?? '';
+      lightboxContent.replaceChildren(video);
+      if (lightboxTitle) lightboxTitle.textContent = button.dataset.videoTitle ?? 'Video afspelen';
+      lightbox.showModal();
+      closeButton?.focus();
+      video.play().catch(() => {
+        // De ingebouwde afspeelknop blijft beschikbaar als autoplay wordt geweigerd.
+      });
+    });
+  });
+
+  closeButton?.addEventListener('click', () => lightbox?.close());
+  lightbox?.addEventListener('click', (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox?.addEventListener('close', () => {
+    const activeVideo = lightboxContent?.querySelector('video');
+    if (activeVideo) {
+      activeVideo.pause();
+      activeVideo.removeAttribute('src');
+      activeVideo.load();
+    }
+    lightboxContent?.replaceChildren();
+    opener?.focus();
+    opener = null;
+  });
+</script>
